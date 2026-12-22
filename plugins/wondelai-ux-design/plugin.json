@@ -1,0 +1,17 @@
+{
+  "name": "wondelai-ux-design",
+  "displayName": "Wondel.ai UX & Design",
+  "version": "1.8.0",
+  "description": "Colección curada de 11 skills de diseño UX/UI derivadas de libros y guías de referencia: Refactoring UI, Web Typography, UX Heuristics, Microinteractions, Top Design, Don Norman, Apple iOS HIG, Lean UX, Steve Jobs Design Review, Hooked UX y Retention.",
+  "author": {
+    "name": "Wondel.ai",
+    "url": "https://skills.wondel.ai"
+  },
+  "homepage": "https://skills.wondel.ai",
+  "repository": "https://github.com/wondelai/skills",
+  "suggestedPrompts": [
+    "Revisa esta vista aplicando Refactoring UI para mejorar jerarquía visual, espaciado, sombras y contraste en Tailwind",
+    "Ejecuta una auditoría con ux-heuristics y design-everyday-things sobre el flujo móvil actual",
+    "Propón un sistema tipográfico y de microinteracciones con web-typography y microinteractions"
+  ]
+}

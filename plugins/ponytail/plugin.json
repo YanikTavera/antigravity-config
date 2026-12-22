@@ -1,0 +1,21 @@
+{
+    "description":  "Modo ingeniero senior minimalista (YAGNI, stdlib primero, cero abstracciones no pedidas, -45% tokens de salida) + code review, auditoría anti-bloat y deuda técnica. Empaquetado limpio sin hooks ni webhooks.",
+    "repository":  "https://github.com/DietrichGebert/ponytail",
+    "version":  "5.4.0",
+    "author":  {
+                   "name":  "Dietrich Gebert",
+                   "url":  "https://github.com/DietrichGebert"
+               },
+    "keywords":  [
+                     "yagni",
+                     "minimalism",
+                     "token-efficiency",
+                     "code-review",
+                     "audit"
+                 ],
+    "name":  "ponytail",
+    "homepage":  "https://github.com/DietrichGebert/ponytail",
+    "$schema":  "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "license":  "MIT",
+    "displayName":  "Ponytail (Lazy Senior Dev)"
+}

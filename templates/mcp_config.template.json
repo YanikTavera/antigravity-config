@@ -1,0 +1,8 @@
+{
+  "_comment": "Plantilla portable de MCP Servers. Copiar o fusionar en ~/.gemini/config/mcp_config.json según el sistema operativo. NO subir tokens ni rutas hardcodeadas de otro SO.",
+  "mcpServers": {
+    "supabase": {
+      "serverUrl": "https://mcp.supabase.com/mcp?project_ref=REPLACE_WITH_PROJECT_REF&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks"
+    }
+  }
+}

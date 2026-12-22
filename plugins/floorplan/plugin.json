@@ -1,0 +1,21 @@
+{
+    "description":  "Mapa interactivo offline de arquitectura y rutas HTTP con escaneo mecánico local (0 tokens en parseo) y Health Check automático de secretos expuestos, Supabase RLS, CORS y endpoints sin autenticación.",
+    "repository":  "https://github.com/haydenschmitty/floorplan",
+    "version":  "0.11.0",
+    "author":  {
+                   "name":  "Hayden Smith",
+                   "url":  "https://github.com/haydenschmitty"
+               },
+    "keywords":  [
+                     "architecture",
+                     "codebase-map",
+                     "health-check",
+                     "security",
+                     "rls"
+                 ],
+    "name":  "floorplan",
+    "homepage":  "https://github.com/haydenschmitty/floorplan",
+    "$schema":  "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "license":  "MIT",
+    "displayName":  "Floorplan (Codebase Map \u0026 Health Check)"
+}

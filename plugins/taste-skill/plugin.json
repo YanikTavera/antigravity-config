@@ -1,0 +1,17 @@
+{
+  "name": "taste-skill",
+  "displayName": "Taste Skill (Anti-Slop Frontend)",
+  "version": "2.5.1",
+  "description": "Skill anti-AI-slop de Leon Lin (tasteskill.dev) para construir sitios web, landing pages, tiendas, cafeterías, estudios y páginas SaaS con nivel editorial, paletas y tipografías curadas, fotografía real y reglas de composición y verificación.",
+  "author": {
+    "name": "Leon Lin",
+    "url": "https://www.tasteskill.dev"
+  },
+  "homepage": "https://www.tasteskill.dev",
+  "repository": "https://github.com/Leonxlnx/taste-skill",
+  "suggestedPrompts": [
+    "Rediseña la landing page o catálogo público siguiendo design-taste-frontend para evitar apariencia genérica de IA",
+    "Crea un sitio web comercial desde cero con paletas, tipografías y layout estructurado de Taste Skill",
+    "Audita el copy, jerarquía visual y consistencia responsiva de una página web comercial"
+  ]
+}

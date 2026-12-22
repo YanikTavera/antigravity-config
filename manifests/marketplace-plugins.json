@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json.schemastore.org/empty.json",
+  "description": "Catálogo de plugins oficiales del Agent Marketplace y customizaciones auditadas para Google Antigravity.",
+  "marketplacePlugins": [
+    {
+      "name": "gdocs",
+      "catalogId": "antigravity-plugins-official/plugin/gdocs",
+      "requiresOAuth": true,
+      "notes": "Google Docs: lectura, edición y gestión de documentos."
+    },
+    {
+      "name": "gdrive",
+      "catalogId": "antigravity-plugins-official/plugin/gdrive",
+      "requiresOAuth": true,
+      "notes": "Google Drive: búsqueda y gestión de archivos/carpetas."
+    },
+    {
+      "name": "gmail",
+      "catalogId": "antigravity-plugins-official/plugin/gmail",
+      "requiresOAuth": true,
+      "notes": "Gmail: lectura, búsqueda y borradores."
+    },
+    {
+      "name": "gemini-api",
+      "catalogId": "antigravity-plugins-official/plugin/gemini-api",
+      "requiresOAuth": false,
+      "notes": "Skills oficiales de Gemini API + MCP de documentación."
+    },
+    {
+      "name": "modern-web-guidance-plugin",
+      "catalogId": "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
+      "requiresOAuth": false,
+      "notes": "Buenas prácticas de desarrollo web moderno (Google Chrome)."
+    },
+    {
+      "name": "sonarqube",
+      "catalogId": "antigravity-plugins-partners/plugin/sonarqube",
+      "requiresOAuth": false,
+      "postInstall": "Ejecutar skill sonar-integrate para instalar sonarqube-cli, hooks de secretos y MCP de SonarQube específico del sistema operativo.",
+      "notes": "Análisis de calidad, seguridad y escaneo de secretos."
+    }
+  ],
+  "optionalMarketplacePlugins": [
+    {
+      "name": "chrome-devtools-plugin",
+      "catalogId": "antigravity-plugins-official/plugin/chrome-devtools-plugin",
+      "notes": "Depuración DOM, red y rendimiento en vivo en Chrome mediante Chrome DevTools y Puppeteer."
+    },
+    {
+      "name": "android-cli-plugin",
+      "catalogId": "antigravity-plugins-official/plugin/android-cli-plugin",
+      "notes": "Herramientas oficiales de desarrollo Android en caso de proyectos móviles nativos."
+    }
+  ],
+  "customPlugins": [
+    {
+      "name": "impeccable",
+      "version": "4.13.1",
+      "license": "MIT",
+      "path": "plugins/impeccable",
+      "upstream": "https://github.com/pbakaus/impeccable"
+    },
+    {
+      "name": "taste-skill",
+      "version": "2.5.1",
+      "license": "MIT",
+      "path": "plugins/taste-skill",
+      "upstream": "https://github.com/Leonxlnx/taste-skill"
+    },
+    {
+      "name": "wondelai-ux-design",
+      "version": "1.8.0",
+      "license": "MIT",
+      "path": "plugins/wondelai-ux-design",
+      "upstream": "https://github.com/wondelai/skills"
+    },
+    {
+      "name": "ponytail",
+      "version": "5.4.0",
+      "license": "MIT",
+      "auditedCommit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "path": "plugins/ponytail",
+      "upstream": "https://github.com/DietrichGebert/ponytail",
+      "notes": "5 skills declarativas (ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-task-to-pr) sin hooks ni webhooks."
+    },
+    {
+      "name": "agent-skills",
+      "version": "0.6.20",
+      "license": "MIT",
+      "auditedCommit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "path": "plugins/agent-skills",
+      "upstream": "https://github.com/addyosmani/agent-skills",
+      "notes": "26 skills de ingeniería SDLC (Spec, Plan, TDD, Debug, Security/OWASP, Performance, Review, Ship) + 5 agentes especialistas."
+    },
+    {
+      "name": "floorplan",
+      "version": "0.11.0",
+      "license": "MIT",
+      "auditedCommit": "94f81b463b7617e06d873ac71323ce71644c8399",
+      "path": "plugins/floorplan",
+      "upstream": "https://github.com/haydenschmitty/floorplan",
+      "notes": "Mapa interactivo offline de código con escaneo Node.js 0-dependencias (ahorro de tokens de lectura) y Health Check (secretos, Supabase RLS, CORS, endpoints sin auth)."
+    },
+    {
+      "name": "egm",
+      "version": "0.2.0",
+      "license": "Apache-2.0",
+      "auditedCommit": "636786c9706f999006deaf9d729e50580b3ae885",
+      "path": "plugins/egm",
+      "upstream": "https://github.com/google/elephant-goldfish-model",
+      "notes": "Elephant-Goldfish Model oficial de Google: redacción de diseño con contexto + revisión independiente con subagentes frescos."
+    }
+  ],
+  "customSkills": [
+    {
+      "name": "web-legal-compliance",
+      "path": "skills/web-legal-compliance",
+      "notes": "Auditoría técnico-legal (licencias OSS, derechos de autor, IMPI, LFPDPPP/cookies, PROFECO)."
+    }
+  ]
+}

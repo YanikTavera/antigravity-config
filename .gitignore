@@ -1,0 +1,46 @@
+# === Privacidad: NUNCA versionar reglas globales con datos personales en el repo público ===
+rules/GEMINI.md
+rules/GEMINI.local.md
+
+# === Seguridad: NUNCA versionar credenciales, tokens ni estado de sesión ===
+*oauth*
+*token*
+*secret*
+*credential*
+auth.json
+remote_auth.json
+google_accounts.json
+google_account_id
+installation_id
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+
+# === Configuración dependiente de máquina / SO ===
+hooks.json
+mcp_config.json
+config.json
+settings.json
+settings.json.orig
+projects.json
+*.bak
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.pid
+
+# === Artefactos temporales y de sistema ===
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+__pycache__/
+*.pyc
+tmp/
+cache/
+logs/

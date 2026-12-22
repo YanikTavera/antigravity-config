@@ -1,0 +1,17 @@
+{
+  "name": "impeccable",
+  "displayName": "Impeccable Design",
+  "version": "4.13.1",
+  "description": "Sistema de dirección de arte y vocabulario de diseño anti-AI-slop (Paul Bakaus): 24 comandos para auditar, criticar, pulir, simplificar, estructurar tipografía, layout, color, movimiento y documentar DESIGN.md/PRODUCT.md en apps y sitios web.",
+  "author": {
+    "name": "Paul Bakaus",
+    "url": "https://impeccable.style"
+  },
+  "homepage": "https://impeccable.style",
+  "repository": "https://github.com/pbakaus/impeccable",
+  "suggestedPrompts": [
+    "Inicializa el contexto de diseño de este proyecto con impeccable init y documenta DESIGN.md",
+    "Ejecuta una crítica de diseño (impeccable critique) sobre las vistas principales y propone mejoras anti-AI-slop",
+    "Aplica impeccable polish y audit de accesibilidad y responsividad móvil a la vista actual"
+  ]
+}
