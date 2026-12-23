@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "caveman",
+  "displayName": "Caveman (Ultra-Terse Output Token Saver)",
+  "version": "5.1.0-agy.1",
+  "description": "Modo de comunicación ultra-concisa para ahorrar tokens de salida sin perder rigor técnico ni tocar código/comandos/rutas. Empaquetado limpio 100% declarativo (solo skills caveman y ultracave; sin CLI, proxy, hooks ni telemetría).",
+  "author": {
+    "name": "Julius Brussee — empaquetado declarativo para Antigravity por YanikTavera",
+    "url": "https://github.com/JuliusBrussee/caveman"
+  },
+  "homepage": "https://github.com/JuliusBrussee/caveman",
+  "repository": "https://github.com/JuliusBrussee/caveman",
+  "license": "Apache-2.0",
+  "keywords": [
+    "token-efficiency",
+    "concise",
+    "terse",
+    "productivity"
+  ]
+}

@@ -19,9 +19,11 @@
 - **Higiene de secretos:** Nunca incluir datos personales, tokens, `auth.json`, credenciales, `.env` ni rutas absolutas de un solo equipo al proponer cambios al repositorio público compartido (siempre mediante Fork + rama `feat/*` + PR).
 
 ## Estrategia de Calidad y Eficiencia de Tokens
-- **Menos código innecesario (`ponytail`):** Priorizar YAGNI, biblioteca estándar primero y diffs mínimos en el día a día; usar `ponytail-review` y `ponytail-audit` para detectar sobre-ingeniería o código muerto.
+- **Documentar antes de picar código (`project-blueprint`):** En proyectos nuevos, generar primero el blueprint base (PRD, Design System, Arquitectura, Base de Datos, Seguridad, Estilo, Pruebas y `AGENTS.md` + `GLOSSARY.md`) siguiendo `PLAN -> SPECIFY -> BUILD -> TEST`.
+- **Menos código innecesario y menos prosa (`ponytail` + `caveman`):** Priorizar YAGNI, biblioteca estándar primero y diffs mínimos con `ponytail`; activar `caveman` (o `ultracave`) en sesiones largas para reducir tokens de salida sin perder rigor técnico ni cambiar de idioma.
 - **No releer repositorios enteros (`floorplan`):** En proyectos medianos o grandes, generar `floorplan/` una vez (0 tokens) y consultar `node floorplan/query.mjs` en sesiones futuras, además de correr su Health Check (secretos, RLS, CORS, endpoints sin auth).
-- **Validar diseño antes de picar código (`agent-skills` + `egm`):** Para features grandes o decisiones críticas, usar `spec-driven-development` y revisión independiente con subagentes frescos (`egm`) antes de implementar, y `security-and-hardening` antes de desplegar.
+- **Seguridad 100% local y sin cuenta (`local-security-guard` + `cyber-neo` + `security-and-hardening`):** Bloqueo automático local de secretos en prompts y escrituras (sin depender de SonarQube Cloud), más auditoría OWASP Top 10:2025 / CWE Top 25 (incluyendo cookies/sesiones, rate limiting y lockfiles) antes de desplegar.
+- **Validar diseño sin sesgo (`agent-skills` + `egm`):** Para features grandes o decisiones críticas, usar `spec-driven-development` y revisión independiente con subagentes frescos (`egm`) antes de implementar.
 - **Higiene de sesión:** Usar `/compact` cuando una conversación crezca demasiado y elegir modelos más ligeros para tareas mecánicas simples, reservando el modelo más capaz para arquitectura, debugging complejo y auditorías.
 
 ## Memoria Compartida con Gemini (Google Drive / Docs)
@@ -39,4 +41,4 @@ Para sincronizar contexto entre **Gemini web** y **Antigravity**, existe un repo
 - **Herramientas e IA:** {{HERRAMIENTAS_IA}}
 - **Hardware y SO:** {{HARDWARE_Y_SO}}
 
-<!-- NOTA: Cuando instales el plugin oficial de SonarQube y ejecutes la skill `sonar-integrate`, SonarQube agregará aquí automáticamente su bloque oficial de escaneo de secretos en prompts. -->
+<!-- NOTA DE SEGURIDAD LOCAL: No necesitas cuenta de SonarQube. Al sincronizar este repositorio, el plugin `local-security-guard` activa automáticamente hooks locales de bloqueo de secretos (PreInvocation / PreToolUse) y `cyber-neo` + `floorplan` cubren auditorías OWASP/CWE/secretos 100% offline. -->

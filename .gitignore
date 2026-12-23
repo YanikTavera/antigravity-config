@@ -44,3 +44,8 @@ __pycache__/
 tmp/
 cache/
 logs/
+
+# === Excepciones auditadas y portables dentro de plugins (sin secretos ni rutas específicas de SO) ===
+!plugins/local-security-guard/hooks.json
+!plugins/cyber-neo/skills/cyber-neo/scripts/scan_secrets.py
+!plugins/cyber-neo/skills/cyber-neo/references/secrets-patterns.md

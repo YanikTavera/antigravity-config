@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cyber-neo",
+  "displayName": "Cyber Neo (Local OWASP 2025 & CWE Top 25 Auditor)",
+  "version": "0.1.0-agy.1",
+  "description": "Agente local de auditoría de ciberseguridad sin cuenta (OWASP Top 10:2025, CWE Top 25, 11 dominios, 60+ patrones de secretos con redacción real, lockfiles, cookies/sesiones y rate limiting). Adaptado para Google Antigravity (Windows/macOS/Linux).",
+  "author": {
+    "name": "Enrique Rocha (@soyenriquerocha) / Tododeia — adaptado para Antigravity por YanikTavera",
+    "url": "https://github.com/soyenriquerocha/cyber-neo"
+  },
+  "homepage": "https://github.com/soyenriquerocha/cyber-neo",
+  "repository": "https://github.com/soyenriquerocha/cyber-neo",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "owasp",
+    "cwe",
+    "sast",
+    "sca",
+    "secrets",
+    "audit",
+    "local"
+  ]
+}

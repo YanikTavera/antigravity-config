@@ -35,9 +35,9 @@ Por favor lee primero `ONBOARDING.md`, `templates/GEMINI.template.md`, `SECURITY
 1. **Protege mis reglas personales:** Este repositorio público no debe sobrescribir mi `~/.gemini/GEMINI.md` (los scripts de sincronización solo instalan skills y plugins custom).
 2. **Paso 1 (Skills y plugins auditados):** Detecta mi sistema operativo y sincroniza todas las skills y plugins custom del repo hacia mi `~/.gemini/config/` ejecutando `scripts/sync.ps1 -Mode apply` (Windows) o `./scripts/sync.sh --mode apply` (macOS/Linux) — muéstrame primero un `-DryRun` / `--dry-run` si lo prefieres.
 3. **Paso 2 (Mi `GEMINI.md` personalizado):** Hazme en un solo mensaje las 6 preguntas de `ONBOARDING.md` (cómo quiero que me llames y mi rol, mi usuario de GitHub, mis proyectos/trabajo actual, mi stack principal, mi SO/hardware y si quiero activar la Memoria Compartida con Gemini web en mi Google Drive). Con mis respuestas, genera mi `~/.gemini/GEMINI.md` a partir de `templates/GEMINI.template.md` (creando respaldo `.bak` si ya tenía uno) manteniendo toda la metodología: flujo Git/PRs desde `develop`, estándar de 3 pilares (Arquitectura + Seguridad + Cumplimiento Legal con `web-legal-compliance`), auditoría anti-prompt-injection de `SECURITY.md` y estrategia de ahorro de tokens.
-4. **Paso 3 (Plugins oficiales y seguridad):** Revisa qué plugins de `manifests/marketplace-plugins.json` me faltan en el Marketplace y guíame para instalarlos, incluyendo `sonarqube` + la skill `sonar-integrate` para activar el escaneo de secretos en prompts.
+4. **Paso 3 (Plugins oficiales — sin cuentas obligatorias de seguridad):** Revisa qué plugins de `manifests/marketplace-plugins.json` me faltan en el Marketplace y guíame para instalarlos (`gemini-api`, `modern-web-guidance-plugin` y, si quiero, los opcionales de Google Workspace). La protección de secretos en prompts, escritura y auditoría OWASP/CWE ya queda activa 100% en local y sin cuenta con `local-security-guard` + `cyber-neo` + `floorplan` (SonarQube es completamente opcional).
 5. **Paso 4 (Memoria Compartida con Gemini web — solo si digo que sí):** Cuando tenga conectados `gdrive` y `gdocs` con mi propia cuenta de Google, crea en mi Drive la carpeta `Contexto IA - Gemini & Antigravity` y el documento `Contexto Maestro - Gemini & Antigravity`, guarda los IDs reales en mi `~/.gemini/GEMINI.md` y explícame cómo vincularlo desde Gemini web.
-6. **Paso 5 (Resumen diario):** Al terminar, dame una guía corta de cuándo usar cada herramienta (`ponytail`, `floorplan`, `egm`, `agent-skills`, `web-legal-compliance`, `impeccable`, `/compact`) y el comando exacto para mantenerme actualizado en el futuro.
+6. **Paso 5 (Resumen diario):** Al terminar, dame una guía corta de cuándo usar cada herramienta (`project-blueprint`, `ponytail`, `caveman`, `floorplan`, `local-security-guard`, `cyber-neo`, `egm`, `agent-skills`, `growth-seo`, `web-legal-compliance`, `impeccable`, `/compact`) y el comando exacto para mantenerme actualizado en el futuro.
 
 Empieza leyendo los archivos indicados, confirma mi sistema operativo y arrancamos con el Paso 1 y las preguntas del Paso 2.
 ```
@@ -56,8 +56,13 @@ antigravity-config/
 │   ├── GEMINI.template.md            # Plantilla parametrizada de reglas globales
 │   └── mcp_config.template.json      # Plantilla portable de MCP Servers (sin secretos ni rutas de un solo SO)
 ├── skills/
+│   ├── project-blueprint/            # Blueprint de 8 documentos antes de programar (PRD, Diseño, Arq, BD, Seguridad...)
 │   └── web-legal-compliance/         # Skill global de cumplimiento técnico-legal (OSS, IMPI, LFPDPPP, PROFECO)
 ├── plugins/
+│   ├── local-security-guard/         # Guardia 100% local sin cuenta (hooks PreInvocation + PreToolUse anti-secretos/exfil)
+│   ├── cyber-neo/                    # Auditoría local OWASP Top 10:2025 + CWE Top 25 + 60+ secretos + cookies + rate limiting
+│   ├── caveman/                      # Modo ultra-conciso 100% declarativo (ahorro de tokens de salida sin proxy ni telemetría)
+│   ├── growth-seo/                   # Pack curado SEO técnico, AI-SEO/GEO, Content Strategy y Pricing (4 skills)
 │   ├── agent-skills/                 # Addy Osmani SDLC Suite (v0.6.20: 26 skills + 5 agentes especialistas)
 │   ├── egm/                          # Google Elephant-Goldfish Model (v0.2.0: diseño + revisión fresca sin sesgo)
 │   ├── floorplan/                    # Floorplan (v0.11.0: mapa offline 0-tokens + Health Check RLS/secretos/CORS)
@@ -77,10 +82,11 @@ antigravity-config/
 
 Para obtener calidad de ingeniero senior cuidando los límites semanales de Antigravity:
 
-1. **Menos código innecesario y respuestas concisas (`ponytail`):** Pide activar `ponytail` en sesiones de desarrollo intenso para forzar YAGNI, biblioteca estándar primero y diffs mínimos (~45% menos tokens de salida), y usa `ponytail-review` / `ponytail-audit` para limpiar código muerto.
-2. **No releer repositorios enteros (`floorplan`):** Genera `floorplan/` una vez por proyecto; sus scripts Node.js parsean imports, rutas HTTP y pantallas con **0 tokens**, permiten consultar `node floorplan/query.mjs` en sesiones futuras y corren un **Health Check** automático de secretos, tablas sin RLS, CORS abierto y endpoints sin login.
-3. **Detectar fallas de diseño antes de programar (`egm` + `agent-skills`):** Usa `spec-driven-development` o `/egm:egm-review` con subagentes frescos (*Goldfish*) antes de cambios grandes para evitar retrabajos costosos, y `security-and-hardening` antes de desplegar.
-4. **Higiene de sesión nativa:** Usa `/compact` cuando una conversación crezca demasiado y alterna a modelos más ligeros en tareas mecánicas simples, reservando el modelo más capaz para arquitectura, debugging complejo y auditorías.
+1. **Menos código innecesario y respuestas ultra-concisas (`ponytail` + `caveman`):** Usa `ponytail` para forzar YAGNI, biblioteca estándar primero y diffs mínimos; activa `caveman` (o `ultracave`) en sesiones largas para reducir tokens de salida sin perder precisión técnica ni cambiar tu idioma.
+2. **Documentar antes de generar código (`project-blueprint`):** Arranca proyectos nuevos con los 8 documentos base (PRD, Diseño, Arquitectura, BD, Seguridad, Estilo, Pruebas y `AGENTS.md`) para que la IA no invente requisitos ni retrabaje arquitectura.
+3. **No releer repositorios enteros (`floorplan`):** Genera `floorplan/` una vez por proyecto; sus scripts Node.js parsean imports, rutas HTTP y pantallas con **0 tokens**, permiten consultar `node floorplan/query.mjs` en sesiones futuras y corren un **Health Check** automático de secretos, tablas sin RLS, CORS abierto y endpoints sin login.
+4. **Seguridad 100% local y sin cuentas (`local-security-guard` + `cyber-neo` + `egm`):** `local-security-guard` bloquea secretos en prompts y escrituras antes de llegar al modelo; `cyber-neo` audita OWASP Top 10:2025, CWE Top 25, cookies/sesiones y rate limiting sin requerir cuenta en SonarQube; `egm` valida arquitectura con subagentes frescos (*Goldfish*).
+5. **Higiene de sesión nativa:** Usa `/compact` cuando una conversación crezca demasiado y alterna a modelos más ligeros en tareas mecánicas simples, reservando el modelo más capaz para arquitectura, debugging complejo y auditorías.
 
 ## Cómo recibir futuras actualizaciones
 
@@ -104,11 +110,11 @@ Cada vez que se agreguen nuevas skills o plugins auditados a este repositorio:
 ## Post-instalación: Plugins oficiales y MCP
 
 1. **Plugins oficiales del Marketplace (`manifests/marketplace-plugins.json`):**
-   - `sonarqube` (luego ejecuta la skill `sonar-integrate` para instalar `sonarqube-cli`, hooks de secretos y MCP con la ruta correcta de tu SO).
-   - `gemini-api`, `modern-web-guidance-plugin`.
+   - `gemini-api`, `modern-web-guidance-plugin` (sin OAuth extra).
    - `gdocs`, `gdrive`, `gmail` (Google Workspace — opcionales, requieren iniciar sesión OAuth con tu propia cuenta de Google).
-   - *Opcionales según proyecto:* `chrome-devtools-plugin` o `android-cli-plugin`.
-2. **MCP Servers adicionales:** Revisa `templates/mcp_config.template.json` y fusiona en `~/.gemini/config/mcp_config.json`.
+   - *Opcionales según proyecto:* `chrome-devtools-plugin`, `android-cli-plugin`, o `sonarqube` (solo si tu equipo ya usa SonarQube Cloud/Server — **ya no es obligatorio** porque `local-security-guard` + `cyber-neo` + `floorplan` cubren seguridad 100% en local).
+2. **Herramientas OSS locales opcionales (0 cuentas):** Si deseas profundizar aún más, puedes instalar localmente `gitleaks`, `semgrep`, `trivy` o [`NVIDIA/SkillSpector`](https://github.com/NVIDIA/SkillSpector) (`--no-llm`) para auditar skills externas; `cyber-neo` los detecta automáticamente si están en tu `PATH`.
+3. **MCP Servers adicionales:** Revisa `templates/mcp_config.template.json` y fusiona en `~/.gemini/config/mcp_config.json`.
 
 ## Cómo contribuir una nueva skill o plugin
 
