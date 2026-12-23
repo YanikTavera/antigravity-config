@@ -51,7 +51,7 @@ Detecta el sistema operativo del usuario y ejecuta el script de sincronización:
 
 *(Opcional: ejecuta primero con `-DryRun` / `--dry-run` si el usuario quiere previsualizar antes.)*
 
-Esto instalará en `~/.gemini/config/` todas las skills y plugins auditados (`web-legal-compliance`, `ponytail`, `agent-skills`, `floorplan`, `egm`, `impeccable`, `taste-skill`, `wondelai-ux-design`) y mostrará qué plugins oficiales del Marketplace faltan.
+Esto instalará en `~/.gemini/config/` todas las skills y plugins auditados (`web-legal-compliance`, `project-blueprint`, `local-security-guard`, `cyber-neo`, `caveman`, `growth-seo`, `ponytail`, `agent-skills`, `floorplan`, `egm`, `impeccable`, `taste-skill`, `wondelai-ux-design`) y mostrará qué plugins oficiales del Marketplace faltan.
 
 ---
 
@@ -75,18 +75,20 @@ Con sus respuestas:
 
 ---
 
-### Paso 3 — Plugins oficiales del Marketplace y SonarQube
+### Paso 3 — Plugins oficiales del Marketplace (Sin cuentas obligatorias de seguridad)
 
 Revisa `manifests/marketplace-plugins.json` y ayuda al usuario a instalar los plugins oficiales que le falten (usando el Marketplace de Antigravity):
 
 | Plugin | Para qué sirve | Nota |
 | :--- | :--- | :--- |
-| `sonarqube` | Calidad, seguridad y escaneo de secretos en prompts | Al instalarlo, corre la skill `sonar-integrate` para instalar `sonarqube-cli`, hooks de secretos y el bloque oficial en `~/.gemini/GEMINI.md`. |
 | `gemini-api` | Documentación oficial y skills de Gemini API | Sin OAuth extra. |
 | `modern-web-guidance-plugin` | Buenas prácticas web modernas (Chrome) | Sin OAuth extra. |
 | `gdocs`, `gdrive`, `gmail` | Integración con Google Workspace y Memoria Compartida | Opcionales si no usa Drive/Gmail; requieren iniciar sesión OAuth con su propia cuenta de Google. |
 | `chrome-devtools-plugin` *(opcional)* | Inspección DOM, consola, red y rendimiento en Chrome real | Útil para desarrollo frontend/web. |
 | `android-cli-plugin` *(opcional)* | Desarrollo móvil Android | Solo si desarrolla apps Android. |
+| `sonarqube` *(opcional)* | Integración con SonarQube Cloud / Server | **No obligatorio.** La protección de secretos en prompts/escritura y la auditoría OWASP/CWE ya funcionan 100% en local y sin cuenta con `local-security-guard` + `cyber-neo` + `floorplan`. |
+
+> **Escáneres locales OSS opcionales (0 cuentas):** Si el usuario quiere escaneo profundo adicional de historial Git o skills de terceros, puede instalar `gitleaks`, `semgrep`, `trivy` o `NVIDIA/SkillSpector` (`skillspector scan <ruta> --no-llm`). Ninguno exige cuenta.
 
 ---
 
@@ -113,12 +115,15 @@ Una vez terminado el setup, preséntale al usuario este resumen de cómo sacar e
 #### 1. Qué herramienta usar en cada situación
 | Necesidad | Skill / Comando | Beneficio |
 | :--- | :--- | :--- |
-| Programación diaria limpia y rápida | `ponytail` | Cambios mínimos, YAGNI y ~45% menos tokens de salida. |
+| Arrancar proyecto nuevo sin que la IA improvise | `project-blueprint` | Genera los 8 documentos base (PRD, Diseño, Arq, BD, Seguridad, Estilo, Pruebas, `AGENTS.md`). |
+| Programación diaria limpia y ahorro de tokens | `ponytail` + `caveman` | `ponytail` fuerza YAGNI/diffs mínimos; `caveman`/`ultracave` recorta prosa conversacional. |
+| Protección automática local contra secretos | `local-security-guard` (hooks activos) | Bloquea secretos en prompts y escrituras + `curl \| bash` 100% offline y sin cuenta. |
+| Auditoría completa de seguridad (OWASP 2025 / CWE 25) | `cyber-neo` + `security-and-hardening` | Revisa secretos, lockfiles, cookies/sesiones, rate limiting, Docker y CI/CD sin SonarCloud. |
 | Revisión de código antes de PR | `ponytail-review` o `code-review-and-quality` | Detecta bugs, riesgos de seguridad y sobre-ingeniería. |
 | Entender un proyecto grande + auditar riesgos | `floorplan` | Mapeo offline (0 tokens) + Health Check de secretos, RLS, CORS y auth. |
 | Planear feature compleja / TDD / debugging | `spec-driven-development`, `test-driven-development`, `debugging-and-error-recovery` | Menos retrabajo y pruebas antes de tocar lógica. |
 | Revisar arquitectura sin sesgo | `egm` (`/egm:egm-review`, `egm-draft`) | Subagentes frescos (*Goldfish*) critican tu plan antes de codear. |
-| Seguridad OWASP y hardening | `security-and-hardening` | Auditoría antes de desplegar a producción. |
+| SEO técnico, AI-SEO (GEO), contenido y pricing | `growth-seo` (`seo-audit`, `ai-seo`, `content-strategy`, `pricing`) | Optimiza indexación, citas en buscadores IA y monetización al lanzar productos. |
 | Cumplimiento legal web | `web-legal-compliance` | Revisa licencias OSS, derechos de autor, IMPI, privacidad LFPDPPP/cookies y PROFECO. |
 | Diseño UI / Frontend / UX | `impeccable`, `design-taste-frontend`, `refactoring-ui`, `ux-heuristics` | Interfaces con nivel de producción (sin look genérico). |
 | Cuidar tu cuota semanal | `/compact` + elegir modelo según tarea | Compacta sesiones largas y reserva modelos pesados para arquitectura/auditorías. |

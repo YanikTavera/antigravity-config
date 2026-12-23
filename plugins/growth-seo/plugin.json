@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "growth-seo",
+  "displayName": "Growth & SEO Suite (SEO Audit, AI-SEO, Content Strategy & Pricing)",
+  "version": "1.0.0",
+  "description": "Subconjunto curado y auditado de 4 skills de crecimiento para lanzar productos web/SaaS/e-commerce: auditoría SEO técnica (seo-audit), visibilidad en buscadores de IA/GEO (ai-seo + check-ai-crawlers.mjs 0-dependencias), estrategia de contenidos (content-strategy) y diseño de precios (pricing). Extraído de coreyhaines31/marketingskills (MIT).",
+  "author": {
+    "name": "Corey Haines — curado para Antigravity por YanikTavera",
+    "url": "https://github.com/coreyhaines31/marketingskills"
+  },
+  "homepage": "https://github.com/coreyhaines31/marketingskills",
+  "repository": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "ai-seo",
+    "geo",
+    "content-strategy",
+    "pricing",
+    "growth"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "local-security-guard",
+  "displayName": "Local Security Guard (Zero-Account Secret & Command Protection)",
+  "version": "1.0.0",
+  "description": "Guardia de seguridad 100% local y sin cuenta para Antigravity: bloquea secretos en prompts (PreInvocation), credenciales hardcodeadas al escribir archivos y comandos riesgosos de exfiltración o pipe-to-shell (PreToolUse), con 0 dependencias externas.",
+  "author": {
+    "name": "YanikTavera",
+    "url": "https://github.com/YanikTavera/antigravity-config"
+  },
+  "repository": "https://github.com/YanikTavera/antigravity-config",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "secrets",
+    "hooks",
+    "local",
+    "offline",
+    "zero-account"
+  ]
+}

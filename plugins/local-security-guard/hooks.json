@@ -1,0 +1,24 @@
+{
+  "local-security-guard": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node scripts/guard.mjs",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

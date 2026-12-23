@@ -48,9 +48,9 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 GEMINI_HOME="${HOME}/.gemini"
 CONFIG_HOME="${GEMINI_HOME}/config"
 
-CUSTOM_SKILLS=("web-legal-compliance")
-CUSTOM_PLUGINS=("impeccable" "taste-skill" "wondelai-ux-design" "ponytail" "agent-skills" "floorplan" "egm")
-MARKETPLACE_PLUGINS=("gdocs" "gdrive" "gmail" "gemini-api" "modern-web-guidance-plugin" "sonarqube")
+CUSTOM_SKILLS=("web-legal-compliance" "project-blueprint")
+CUSTOM_PLUGINS=("local-security-guard" "cyber-neo" "caveman" "growth-seo" "impeccable" "taste-skill" "wondelai-ux-design" "ponytail" "agent-skills" "floorplan" "egm")
+MARKETPLACE_PLUGINS=("gdocs" "gdrive" "gmail" "gemini-api" "modern-web-guidance-plugin")
 
 sync_dir() {
   local src="$1"
