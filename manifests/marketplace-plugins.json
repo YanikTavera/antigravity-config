@@ -1,24 +1,24 @@
 {
   "$schema": "https://json.schemastore.org/empty.json",
-  "description": "Catálogo de plugins oficiales del Agent Marketplace y customizaciones auditadas para Google Antigravity.",
+  "description": "Catálogo de plugins oficiales del Agent Marketplace y customizaciones auditadas para Google Antigravity (sin cuentas obligatorias de terceros para seguridad).",
   "marketplacePlugins": [
     {
       "name": "gdocs",
       "catalogId": "antigravity-plugins-official/plugin/gdocs",
       "requiresOAuth": true,
-      "notes": "Google Docs: lectura, edición y gestión de documentos."
+      "notes": "Google Docs: lectura, edición y gestión de documentos (opcional si no usas Google Workspace)."
     },
     {
       "name": "gdrive",
       "catalogId": "antigravity-plugins-official/plugin/gdrive",
       "requiresOAuth": true,
-      "notes": "Google Drive: búsqueda y gestión de archivos/carpetas."
+      "notes": "Google Drive: búsqueda y gestión de archivos/carpetas (opcional si no usas Google Workspace)."
     },
     {
       "name": "gmail",
       "catalogId": "antigravity-plugins-official/plugin/gmail",
       "requiresOAuth": true,
-      "notes": "Gmail: lectura, búsqueda y borradores."
+      "notes": "Gmail: lectura, búsqueda y borradores (opcional si no usas Google Workspace)."
     },
     {
       "name": "gemini-api",
@@ -31,13 +31,6 @@
       "catalogId": "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
       "requiresOAuth": false,
       "notes": "Buenas prácticas de desarrollo web moderno (Google Chrome)."
-    },
-    {
-      "name": "sonarqube",
-      "catalogId": "antigravity-plugins-partners/plugin/sonarqube",
-      "requiresOAuth": false,
-      "postInstall": "Ejecutar skill sonar-integrate para instalar sonarqube-cli, hooks de secretos y MCP de SonarQube específico del sistema operativo.",
-      "notes": "Análisis de calidad, seguridad y escaneo de secretos."
     }
   ],
   "optionalMarketplacePlugins": [
@@ -50,9 +43,51 @@
       "name": "android-cli-plugin",
       "catalogId": "antigravity-plugins-official/plugin/android-cli-plugin",
       "notes": "Herramientas oficiales de desarrollo Android en caso de proyectos móviles nativos."
+    },
+    {
+      "name": "sonarqube",
+      "catalogId": "antigravity-plugins-partners/plugin/sonarqube",
+      "requiresOAuth": false,
+      "postInstall": "Opcional: ejecutar skill sonar-integrate solo si tu equipo/empresa ya utiliza SonarQube Cloud o Server.",
+      "notes": "Opcional. No requerido: la protección de secretos en prompts, escritura y auditoría OWASP/CWE ya funciona 100% en local y sin cuenta mediante local-security-guard + cyber-neo + floorplan."
     }
   ],
   "customPlugins": [
+    {
+      "name": "local-security-guard",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "plugins/local-security-guard",
+      "upstream": "https://github.com/YanikTavera/antigravity-config",
+      "notes": "Guardia 100% local y sin cuenta (0 dependencias, Node.js stdlib): bloquea secretos en prompts (PreInvocation), credenciales hardcodeadas en write_file/edit_file y comandos riesgosos curl|bash / irm|iex / exfiltración (PreToolUse)."
+    },
+    {
+      "name": "cyber-neo",
+      "version": "0.1.0-agy.1",
+      "license": "MIT",
+      "auditedCommit": "499b62e6912ac6a01c6c9a311350464de1eff7ed",
+      "path": "plugins/cyber-neo",
+      "upstream": "https://github.com/soyenriquerocha/cyber-neo",
+      "notes": "Auditoría local de ciberseguridad sin cuenta (OWASP Top 10:2025, CWE Top 25, 11 dominios, 60+ patrones de secretos con redacción real, lockfiles, manipulación de cookies/sesiones y rate limiting). Saneado (sin marca de agua Unicode de README) y adaptado a Antigravity."
+    },
+    {
+      "name": "caveman",
+      "version": "5.1.0-agy.1",
+      "license": "Apache-2.0",
+      "auditedCommit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "path": "plugins/caveman",
+      "upstream": "https://github.com/JuliusBrussee/caveman",
+      "notes": "Solo 2 skills declarativas (caveman y ultracave) para ahorro de tokens de salida sin tocar código ni idioma. Sin CLI, proxy, hooks ni telemetría."
+    },
+    {
+      "name": "growth-seo",
+      "version": "1.0.0",
+      "license": "MIT",
+      "auditedCommit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "path": "plugins/growth-seo",
+      "upstream": "https://github.com/coreyhaines31/marketingskills",
+      "notes": "Paquete curado de 4 skills (seo-audit, ai-seo + check-ai-crawlers.mjs 0-deps, content-strategy, pricing) para lanzamiento y visibilidad orgánica/IA de productos web."
+    },
     {
       "name": "impeccable",
       "version": "4.13.1",
@@ -116,6 +151,11 @@
       "name": "web-legal-compliance",
       "path": "skills/web-legal-compliance",
       "notes": "Auditoría técnico-legal (licencias OSS, derechos de autor, IMPI, LFPDPPP/cookies, PROFECO)."
+    },
+    {
+      "name": "project-blueprint",
+      "path": "skills/project-blueprint",
+      "notes": "Blueprint fundacional de 8 documentos antes de programar (PRD, Design System, Architecture, Database, Security, Code Style, Testing, AGENTS.md + Glossary) con flujo PLAN -> SPECIFY -> BUILD -> TEST."
     }
   ]
 }
